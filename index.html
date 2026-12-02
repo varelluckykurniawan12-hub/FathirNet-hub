@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fathir Rakha Yaditya | CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090b; --g1:#111317; --g2:#1a1d23; --g3:#2a2e36; --g4:#6b7280; --g5:#b4bac4; --white:#f3f4f6;
+    --accent:#9fb3c8; --r:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif; background:var(--bg); color:var(--g5);
+    line-height:1.65; overflow-x:hidden;
+  }
+  /* latar: grid + cahaya mengikuti kursor */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(90deg,var(--g2) 1px,transparent 1px);
+    background-size:48px 48px; opacity:.35;
+    mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  }
+  .glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+    background:radial-gradient(circle,rgba(159,179,200,.16),transparent 65%);
+    transform:translate(-50%,-50%);left:50%;top:30%;transition:left .25s,top .25s}
+
+  nav{position:sticky;top:12px;z-index:10;max-width:620px;margin:16px auto 0;padding:8px 10px;display:flex;justify-content:center;gap:4px;
+    background:rgba(17,19,23,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--g3);border-radius:999px}
+  nav a{color:var(--g5);text-decoration:none;font-size:.82rem;padding:7px 14px;border-radius:999px;transition:.25s}
+  nav a:hover{background:var(--g3);color:var(--white)}
+
+  main{position:relative;z-index:1;max-width:1040px;margin:auto;padding:36px 20px 60px;display:grid;gap:28px}
+  .card{
+    background:linear-gradient(160deg,rgba(26,29,35,.85),rgba(12,13,16,.85));
+    border:1px solid var(--g3);border-radius:var(--r);padding:28px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .35s,border-color .35s,box-shadow .35s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--g4);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .label{font-family:'Orbitron',sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--g4);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--g3),transparent)}
+
+  /* scroll reveal */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+  .rv.in{opacity:1;transform:none}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:44px}
+  .photo{position:relative;width:200px;height:200px;cursor:pointer;display:block}
+  .photo img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--g3);background:#000;filter:grayscale(.25) contrast(1.05)}
+  .photo::before,.photo::after{content:"";position:absolute;border-radius:50%;inset:-14px;z-index:1}
+  .photo::before{border:1px solid var(--g3);border-top-color:var(--white);border-right-color:var(--accent);animation:spin 5s linear infinite}
+  .photo::after{inset:-28px;border:1px dashed var(--g3);animation:spin 18s linear infinite reverse}
+  .photo small{position:absolute;left:0;right:0;bottom:-46px;text-align:center;font-size:.68rem;color:var(--g4)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hi{font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:.3em;color:var(--accent)}
+  h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.7rem,4.6vw,3rem);line-height:1.15;margin:8px 0 12px;
+    background:linear-gradient(90deg,#fff,#8a93a0,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .typing{font-size:1.05rem;color:var(--white);min-height:1.7em}
+  .typing::after{content:"▌";margin-left:3px;color:var(--accent);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .badges span{font-size:.78rem;padding:7px 14px;border-radius:999px;background:var(--g2);border:1px solid var(--g3);color:var(--white)}
+
+  /* STAT */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+  .stat{text-align:center;padding:22px 12px}
+  .stat b{display:block;font-family:'Orbitron',sans-serif;font-size:1.9rem;color:var(--white)}
+  .stat span{font-size:.78rem;color:var(--g4)}
+
+  /* DATA DIRI */
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  .info{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--g3);font-size:.92rem}
+  .info:last-child{border:0}
+  .info b{color:var(--g4);font-weight:500}
+  .info span{color:var(--white);text-align:right}
+
+  /* SKILL */
+  .skillbox{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .ring{--v:95;width:130px;height:130px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:conic-gradient(var(--white) calc(var(--p,0)*3.6deg),var(--g3) 0);transition:--p 1s}
+  .ring div{width:104px;height:104px;border-radius:50%;background:var(--g1);display:grid;place-items:center;
+    font-family:'Orbitron',sans-serif;font-size:1.5rem;color:var(--white)}
+  .skilltxt h3{color:var(--white);font-size:1.2rem}
+  .skilltxt p{font-size:.9rem;margin-top:4px}
+  .wires{display:flex;gap:6px;margin-top:22px;padding:16px;background:#000;border:1px solid var(--g3);border-radius:14px;overflow:hidden}
+  .wire{flex:1;height:70px;border-radius:5px;transform:translateY(120%);opacity:0}
+  .wires.in .wire{animation:rise .7s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(var(--i)*.12s)}
+  @keyframes rise{to{transform:none;opacity:1}}
+  .w-or{background:#e8873a}.w-gr{background:#3f9d5a}.w-bl{background:#3b6fc4}.w-br{background:#8b5a3c}
+  .w-s{background-image:repeating-linear-gradient(135deg,#f5f5f5 0 7px,var(--c) 7px 14px)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chips span{font-size:.75rem;padding:5px 12px;border:1px solid var(--g3);border-radius:8px;color:var(--g5)}
+
+  /* TIDUR */
+  .sleep{padding:0;overflow:hidden}
+  .sleep svg{display:block;width:100%;height:auto}
+  .cap{padding:14px 24px 22px;text-align:center;font-size:.85rem;color:var(--g4)}
+  .breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.8s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08)}}
+  .z{font-family:'Orbitron',sans-serif;fill:var(--white);opacity:0;animation:floatz 4.2s ease-in infinite}
+  .z2{animation-delay:1.4s}.z3{animation-delay:2.8s}
+  @keyframes floatz{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.95}100%{opacity:0;transform:translate(45px,-80px) scale(1.5)}}
+  .tw{animation:blink2 2.8s ease-in-out infinite}
+  @keyframes blink2{50%{opacity:.15}}
+  .moon{animation:moonglow 5s ease-in-out infinite}
+  @keyframes moonglow{50%{filter:drop-shadow(0 0 18px #cbd5e1)}}
+
+  footer{position:relative;z-index:1;text-align:center;padding:28px;font-size:.78rem;color:var(--g4);border-top:1px solid var(--g2)}
+
+  @media(max-width:700px){
+    .hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:36px 22px 60px}
+    .badges{justify-content:center}
+    nav a{padding:7px 9px;font-size:.74rem}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.wire{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+
+<nav>
+  <a href="#profil">Profil</a><a href="#data">Data</a><a href="#skill">Keahlian</a><a href="#hobi">Hobi</a><a href="#tidur">Istirahat</a>
+</nav>
+
+<main>
+  <!-- PROFIL -->
+  <section class="card hero rv" id="profil">
+    <label class="photo" title="Klik untuk ganti foto">
+      <!-- Ganti src dengan foto kamu, mis. src="foto-fathir.jpg" -->
+      <img id="foto" alt="Foto profil Fathir Rakha Yaditya"
+        src="fathir12.jpg">
+      <input type="file" id="upload" accept="image/*" hidden>
+      <small>klik untuk ganti foto</small>
+    </label>
+    <div>
+      <div class="hi">// HALO, SAYA</div>
+      <h1>Fathir Rakha<br>Yaditya</h1>
+      <div class="typing" id="typing"></div>
+      <div class="badges">
+        <span>🎓 Kelas 11 TKJ 2</span>
+        <span>🏫 SMK Bina Mandiri Multimedia</span>
+        <span>🌐 Teknik Jaringan &amp; Telekomunikasi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="stats rv">
+    <div class="card stat"><b data-n="11">0</b><span>Kelas</span></div>
+    <div class="card stat"><b data-n="95">0</b><span>% Skill Crimping</span></div>
+    <div class="card stat"><b data-n="8">0</b><span>Kabel dalam RJ45</span></div>
+    <div class="card stat"><b>∞</b><span>Rasa Penasaran</span></div>
+  </section>
+
+  <!-- DATA DIRI + HOBI -->
+  <div class="two rv" id="data">
+    <section class="card">
+      <div class="label">Data Diri</div>
+      <div class="info"><b>Nama</b><span>Fathir Rakha Yaditya</span></div>
+      <div class="info"><b>Sekolah</b><span>SMK Bina Mandiri Multimedia</span></div>
+      <div class="info"><b>Kelas</b><span>11 TKJ 2</span></div>
+      <div class="info"><b>Jurusan</b><span>Teknik Jaringan dan Telekomunikasi</span></div>
+      <div class="info"><b>Cita-cita</b><span>Maling (misi fiksi 🕵️)</span></div>
+    </section>
+    <section class="card" id="hobi">
+      <div class="label">Hobi</div>
+      <h3 style="color:var(--white);font-size:1.3rem;margin-bottom:8px">🌿 Hidup Sehat</h3>
+      <p>Tidur cukup, tubuh bugar, pikiran tajam. Bagi Fathir, hidup sehat adalah "baterai" utama untuk menjalankan setiap misi, baik di dunia nyata maupun di dunia fiksi.</p>
+      <div class="chips"><span>Tidur teratur</span><span>Olahraga</span><span>Pola makan</span></div>
+    </section>
+  </div>
+
+  <!-- KEAHLIAN -->
+  <section class="card rv" id="skill">
+    <div class="label">Keahlian Paling Menonjol</div>
+    <div class="skillbox">
+      <div class="ring" id="ring"><div id="ringnum">0%</div></div>
+      <div class="skilltxt">
+        <h3>Crimping Kabel</h3>
+        <p>Merapikan 8 kabel UTP sesuai urutan warna lalu memasangnya ke konektor RJ45 dengan presisi tinggi.</p>
+        <div class="chips"><span>RJ45</span><span>UTP</span><span>Straight</span><span>Crossover</span><span>LAN</span></div>
+      </div>
+    </div>
+    <div class="wires" id="wires">
+      <div class="wire w-s w-or" style="--c:#e8873a;--i:0"></div>
+      <div class="wire w-or" style="--i:1"></div>
+      <div class="wire w-s w-gr" style="--c:#3f9d5a;--i:2"></div>
+      <div class="wire w-bl" style="--i:3"></div>
+      <div class="wire w-s w-bl" style="--c:#3b6fc4;--i:4"></div>
+      <div class="wire w-gr" style="--i:5"></div>
+      <div class="wire w-s w-br" style="--c:#8b5a3c;--i:6"></div>
+      <div class="wire w-br" style="--i:7"></div>
+    </div>
+  </section>
+
+  <!-- ANIMASI TIDUR -->
+  <section class="card sleep rv" id="tidur">
+    <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animasi orang sedang tidur">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050608"/><stop offset="1" stop-color="#1a1d23"/></linearGradient>
+        <linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#2a2e36"/></linearGradient>
+      </defs>
+      <rect width="800" height="330" fill="url(#sky)"/>
+      <g fill="#b4bac4">
+        <circle class="tw" cx="80" cy="50" r="2"/><circle class="tw" cx="210" cy="95" r="1.5" style="animation-delay:.6s"/>
+        <circle class="tw" cx="340" cy="40" r="2" style="animation-delay:1.1s"/><circle class="tw" cx="480" cy="80" r="1.5" style="animation-delay:.3s"/>
+        <circle class="tw" cx="580" cy="35" r="2" style="animation-delay:1.7s"/><circle class="tw" cx="730" cy="120" r="1.5" style="animation-delay:.9s"/>
+      </g>
+      <g class="moon"><circle cx="690" cy="65" r="30" fill="#e5e7eb"/><circle cx="705" cy="57" r="26" fill="#0d0f12"/></g>
+      <rect x="560" y="120" width="170" height="110" rx="8" fill="#0a0b0e" stroke="#4b5260" stroke-width="5"/>
+      <line x1="645" y1="120" x2="645" y2="230" stroke="#4b5260" stroke-width="4"/>
+      <rect x="0" y="270" width="800" height="60" fill="#0c0d10"/><rect x="0" y="270" width="800" height="3" fill="#2a2e36"/>
+      <rect x="90" y="215" width="470" height="30" rx="4" fill="#2a2e36"/>
+      <rect x="100" y="245" width="18" height="30" fill="#1a1d23"/><rect x="532" y="245" width="18" height="30" fill="#1a1d23"/>
+      <rect x="70" y="150" width="26" height="125" rx="4" fill="#1a1d23"/>
+      <rect x="95" y="190" width="465" height="28" rx="6" fill="#9aa1ad"/>
+      <rect x="110" y="165" width="95" height="32" rx="14" fill="#e5e7eb"/>
+      <circle cx="165" cy="168" r="24" fill="#c9a98a"/>
+      <path d="M142 160c6-20 40-22 48-2-14-6-30-8-48 2z" fill="#0f1114"/>
+      <path d="M155 170q5 5 10 0M172 170q5 5 10 0" stroke="#0f1114" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M162 180q6 4 12 0" stroke="#0f1114" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g class="breathe">
+        <path d="M195 175 Q300 140 545 170 L545 215 L195 215 Z" fill="url(#bl)" stroke="#1a1d23" stroke-width="2"/>
+        <path d="M260 165 q10 25 0 48 M340 160 q10 28 0 54 M430 163 q10 26 0 50" stroke="#1a1d23" stroke-width="2" fill="none" opacity=".6"/>
+      </g>
+      <text class="z" x="200" y="140" font-size="26" font-weight="bold">Z</text>
+      <text class="z z2" x="200" y="140" font-size="26" font-weight="bold">Z</text>
+      <text class="z z3" x="200" y="140" font-size="26" font-weight="bold">Z</text>
+    </svg>
+    <p class="cap">💤 Fathir sedang mengisi ulang energi. Misi berikutnya dimulai besok pagi.</p>
+  </section>
+</main>
+
+<footer>© 2026 Fathir Rakha Yaditya · SMK Bina Mandiri Multimedia · 11 TKJ 2</footer>
+
+<script>
+  // cahaya mengikuti kursor
+  const glow = document.getElementById('glow');
+  addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+
+  // efek mengetik
+  const roles = ['Pelajar Teknik Jaringan', 'Ahli Crimping Kabel', 'Pejuang Hidup Sehat', 'Calon Maling (versi fiksi)'];
+  const el = document.getElementById('typing');
+  let r = 0, c = 0, del = false;
+  (function type() {
+    const word = roles[r];
+    el.textContent = word.slice(0, c);
+    if (!del && c < word.length) c++;
+    else if (!del) { del = true; return setTimeout(type, 1400); }
+    else if (c > 0) c--;
+    else { del = false; r = (r + 1) % roles.length; }
+    setTimeout(type, del ? 35 : 80);
+  })();
+
+  // scroll reveal + hitung angka + animasi skill
+  function countUp(n) {
+    const target = +n.dataset.n; let v = 0;
+    const t = setInterval(() => { v += Math.max(1, Math.round(target / 40)); if (v >= target) { v = target; clearInterval(t); } n.textContent = v; }, 30);
+  }
+  function ring() {
+    const rg = document.getElementById('ring'), num = document.getElementById('ringnum'); let p = 0;
+    const t = setInterval(() => { p++; rg.style.setProperty('--p', p); num.textContent = p + '%'; if (p >= 95) clearInterval(t); }, 18);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-n]').forEach(countUp);
+    if (e.target.id === 'skill') { ring(); document.getElementById('wires').classList.add('in'); }
+    io.unobserve(e.target);
+  }), { threshold: .2 });
+  document.querySelectorAll('.rv').forEach(x => io.observe(x));
+
+  // ganti foto profil
+  document.getElementById('upload').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = ev => document.getElementById('foto').src = ev.target.result;
+    rd.readAsDataURL(f);
+  });
+</script>
+</body>
+</html>
